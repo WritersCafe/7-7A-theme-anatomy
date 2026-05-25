@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Writers Cafe 208 | Anatomy of 7.7A</title>
+<style>
+:root{
+  --espresso:#2b1d17;
+  --coffee:#5b3a29;
+  --cream:#fff8f1;
+  --gold:#e8b04c;
+  --teal:#4ba7a1;
+  --deepTeal:#176b69;
+  --rose:#d88989;
+  --mint:#d8f0ec;
+  --ink:#211612;
+}
+
+*{box-sizing:border-box;}
+
+body{
+  margin:0;
+  min-height:100vh;
+  padding:30px;
+  background:
+    radial-gradient(circle at 18% 10%,rgba(232,176,76,.35),transparent 23%),
+    radial-gradient(circle at 82% 85%,rgba(75,167,161,.36),transparent 29%),
+    linear-gradient(135deg,#1f100c,#5b3a29 52%,#255b58);
+  font-family:Arial,sans-serif;
+}
+
+.app-shell{
+  width:min(1220px,100%);
+  margin:0 auto;
+}
+
+.top-nav{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  margin-bottom:18px;
+}
+
+.nav-pill{
+  background:rgba(255,248,241,.94);
+  color:var(--espresso);
+  border:3px solid rgba(232,176,76,.75);
+  border-radius:999px;
+  padding:10px 16px;
+  font-weight:900;
+  box-shadow:0 10px 22px rgba(0,0,0,.25);
+}
+
+.panel{
+  width:100%;
+  min-height:900px;
+  position:relative;
+  overflow:visible;
+  border-radius:34px;
+  box-shadow:0 30px 70px rgba(0,0,0,.55);
+  display:none;
+  border:6px solid rgba(232,176,76,.88);
+}
+
+.panel.active{display:block;animation:panelIn .35s ease;}
+
+@keyframes panelIn{
+  from{opacity:0;transform:translateY(12px) scale(.99);}
+  to{opacity:1;transform:translateY(0) scale(1);}
+}
+
+.panel::before{
+  content:"";
+  position:absolute;
+  inset:18px;
+  border:3px dashed rgba(43,29,23,.25);
+  border-radius:26px;
+  pointer-events:none;
+  z-index:1;
+}
+
+.panel-bg{
+  background:
+    linear-gradient(90deg,rgba(255,248,241,.98) 0%,rgba(255,248,241,.94) 56%,rgba(255,248,241,.35) 78%,rgba(43,29,23,.08) 100%),
+    url("assets/panel-art.png");
+  background-size:1550px auto;
+}
+
+.panel1{min-height:760px;background-position:0% 0%;}
+.panel2{min-height:790px;background-position:37% 6%;}
+.panel3{min-height:980px;background-position:48% 8%;}
+.panel4{min-height:980px;background-position:72% 9%;}
+.panel5{min-height:1050px;background-position:36% 63%;border-color:rgba(216,137,137,.88);}
+.panel6{min-height:1120px;background-position:58% 64%;border-color:rgba(75,167,161,.88);}
+.panel7{min-height:1760px;background-position:92% 70%;}
+.panel8{min-height:1600px;background-position:88% 70%;border-color:rgba(75,167,161,.82);}
+
+.cafe-sign{
+  position:absolute;top:24px;left:28px;
+  background:var(--espresso);color:var(--gold);
+  border:3px solid rgba(232,176,76,.82);
+  border-radius:16px;padding:12px 18px;
+  font-weight:900;letter-spacing:1.5px;
+  box-shadow:0 12px 24px rgba(0,0,0,.35);
+  z-index:5;
+}
+
+.title-strip{
+  position:absolute;top:104px;left:150px;
+  transform:rotate(-1deg);
+  background:#e6b56e;color:var(--ink);
+  border:4px solid rgba(43,29,23,.45);
+  border-radius:12px;padding:15px 22px;
+  font-size:clamp(28px,4vw,46px);
+  line-height:1;font-weight:900;
+  box-shadow:8px 10px 0 rgba(43,29,23,.22);
+  z-index:5;
+}
+
+.panel1 .title-strip{top:96px;left:42px;font-size:clamp(30px,5vw,56px);}
+.panel7 .title-strip,.panel8 .title-strip{top:96px;left:44px;font-size:clamp(34px,4vw,48px);}
+
+.step-badge{
+  position:absolute;top:86px;left:42px;
+  width:96px;height:96px;border-radius:999px;
+  display:grid;place-items:center;
+  background:linear-gradient(180deg,#61c5bd,var(--deepTeal));
+  color:#fff8f1;border:5px solid #fff8f1;
+  font-size:28px;font-weight:900;
+  box-shadow:0 14px 28px rgba(0,0,0,.38);
+  z-index:5;
+}
+
+.panel5 .step-badge{background:linear-gradient(180deg,#d88989,#9f4646);}
+
+.notebook,.story-page,.question-card,.relationship-card,.theme-card,.across-card{
+  position:absolute;left:48px;top:208px;
+  width:min(660px,calc(100% - 96px));
+  color:var(--ink);
+  background:
+    repeating-linear-gradient(to bottom,rgba(255,255,255,0) 0px,rgba(255,255,255,0) 34px,rgba(75,167,161,.20) 35px),
+    linear-gradient(180deg,#fff8f1,#f1d7b8);
+  border:4px solid rgba(43,29,23,.42);
+  border-radius:26px;
+  padding:30px 34px 26px;
+  box-shadow:0 18px 35px rgba(0,0,0,.34);
+  z-index:5;
+}
+
+.notebook{top:190px;width:min(560px,calc(100% - 88px));}
+.story-page{top:205px;width:min(610px,calc(100% - 96px));}
+
+.notebook::before,.story-page::before,.question-card::before,.relationship-card::before,.theme-card::before,.across-card::before{
+  content:"";position:absolute;left:-17px;top:26px;bottom:26px;width:22px;
+  background:radial-gradient(circle,#2b1d17 0 4px,transparent 5px) 0 0/22px 38px;
+}
+
+.tape{
+  position:absolute;width:92px;height:26px;
+  background:rgba(216,137,137,.75);
+  border-radius:4px;box-shadow:0 4px 8px rgba(0,0,0,.16);
+}
+.tape.one{top:-14px;left:48px;transform:rotate(-6deg);}
+.tape.two{top:-12px;right:58px;transform:rotate(7deg);}
+
+.tek-box,.big-purpose{
+  border-radius:18px;padding:18px 20px;
+  font-size:20px;line-height:1.55;margin-bottom:18px;
+}
+.tek-box{background:#fff4d9;border:3px solid rgba(232,176,76,.85);}
+.big-purpose{background:#f7dede;border:3px solid rgba(216,137,137,.82);}
+
+.label{
+  font-weight:900;color:#6f3b11;
+  background:linear-gradient(transparent 55%,rgba(232,176,76,.5) 55%);
+}
+
+.choreo{
+  background:#d8f0ec;border:4px solid rgba(75,167,161,.75);
+  border-radius:22px;padding:18px;text-align:center;
+  box-shadow:inset 0 0 0 3px rgba(255,255,255,.45);
+}
+.choreo h3{margin:0 0 12px;font-size:26px;color:var(--espresso);}
+.flow{font-weight:900;letter-spacing:1px;font-size:20px;line-height:1.45;color:var(--espresso);}
+.pause{margin:14px auto 0;font-style:italic;font-weight:700;color:#5b3a29;max-width:430px;}
+
+.speech,.callout,.intro-note{
+  position:absolute;
+  background:#fff8f1;color:var(--ink);
+  border:4px solid rgba(43,29,23,.42);
+  border-radius:26px;padding:20px 22px;
+  font-size:22px;line-height:1.45;font-weight:800;
+  box-shadow:0 14px 28px rgba(0,0,0,.30);
+  z-index:6;
+}
+.speech{right:70px;top:150px;max-width:360px;}
+.callout{right:58px;top:208px;width:345px;background:#d8f0ec;border-color:rgba(75,167,161,.82);font-style:italic;font-weight:900;transform:rotate(1.5deg);}
+.panel5 .callout,.panel6 .callout{background:#fff4d9;border-color:rgba(232,176,76,.82);}
+.intro-note{left:52px;top:205px;width:700px;background:#d8f0ec;border-color:rgba(75,167,161,.82);font-style:italic;font-weight:900;}
+
+.story-text,.prompt-text{font-size:22px;line-height:1.55;font-weight:800;margin-bottom:18px;}
+.story-text{line-height:1.65;font-weight:700;}
+
+.highlight-mark{background:linear-gradient(transparent 56%,rgba(232,176,76,.48) 56%);padding:0 3px;}
+
+.stretch-box,.story-two{
+  background:#f7dede;
+  border:4px solid rgba(216,137,137,.82);
+  border-radius:22px;
+  padding:18px 20px;
+  margin:18px 0;
+  font-size:19px;
+  line-height:1.5;
+  font-weight:800;
+}
+.stretch-box{text-align:center;font-size:22px;line-height:1.6;font-weight:900;}
+
+.choice{
+  width:100%;text-align:left;
+  background:#fff8f1;color:#2b1d17;
+  border:3px solid rgba(43,29,23,.35);
+  border-radius:18px;
+  padding:15px 18px;
+  margin-top:12px;
+  font-size:18px;
+  line-height:1.35;
+  font-weight:800;
+  cursor:pointer;
+  box-shadow:0 8px 18px rgba(0,0,0,.18);
+  transition:.2s ease;
+}
+.choice::before{content:"□";color:var(--deepTeal);margin-right:10px;font-weight:900;}
+.choice:hover{transform:translateY(-2px);background:#fff0cf;border-color:var(--gold);}
+.choice.selected{background:#ffe4ad;border-color:var(--gold);}
+.choice.selected::before{content:"☑";color:#2f7d32;}
+
+.visual-panel,.visual{
+  position:absolute;
+  right:42px;
+  border-radius:30px;
+  border:5px solid rgba(255,248,241,.9);
+  box-shadow:0 22px 42px rgba(0,0,0,.45);
+  background:
+    linear-gradient(rgba(255,248,241,.02),rgba(255,248,241,.02)),
+    url("assets/panel-art.png");
+  z-index:2;
+}
+.panel1 .visual-panel{right:46px;bottom:76px;width:360px;height:390px;background-size:1420px auto;background-position:5% 88%;}
+.panel2 .visual-panel{right:38px;bottom:48px;width:360px;height:250px;background-size:1450px auto;background-position:52% 12%;}
+.panel3 .visual-panel{right:42px;bottom:72px;width:360px;height:430px;background-size:1480px auto;background-position:72% 12%;}
+.panel4 .visual-panel{right:42px;bottom:78px;width:370px;height:435px;background-size:1480px auto;background-position:88% 11%;}
+.panel5 .visual-panel{right:42px;bottom:86px;width:360px;height:440px;background-size:1480px auto;background-position:40% 68%;}
+.panel6 .visual-panel{right:42px;top:370px;width:370px;height:430px;background-size:1480px auto;background-position:58% 64%;}
+.panel7 .visual,.panel8 .visual{right:42px;top:176px;width:390px;height:470px;background-size:1550px auto;background-position:92% 70%;}
+
+.corner-label{
+  position:absolute;right:66px;bottom:270px;
+  background:#fff8f1;color:#2b1d17;
+  border:3px solid rgba(43,29,23,.45);
+  border-radius:999px;padding:10px 16px;
+  font-weight:900;box-shadow:0 10px 20px rgba(0,0,0,.24);
+  z-index:6;
+}
+
+.feedback{
+  position:absolute;left:48px;top:760px;
+  width:min(660px,calc(100% - 96px));
+  background:#2b1d17;color:#fff8f1;
+  border:4px solid rgba(232,176,76,.82);
+  border-radius:24px;padding:22px 26px;
+  box-shadow:0 16px 32px rgba(0,0,0,.36);
+  z-index:7;display:none;
+}
+.panel6 .feedback{top:860px;}
+.feedback.show{display:block;animation:fadeIn .28s ease;}
+.feedback h3{margin:0 0 10px;color:var(--gold);font-size:24px;}
+.feedback p{margin:0;font-size:19px;line-height:1.55;}
+
+@keyframes fadeIn{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:translateY(0);}}
+
+.action-button,.nav-button{
+  border:none;border-radius:999px;
+  padding:16px 24px;
+  font-size:18px;font-weight:900;
+  color:var(--espresso);
+  background:linear-gradient(180deg,#ffd27a,var(--gold));
+  border:4px solid rgba(43,29,23,.55);
+  box-shadow:0 10px 0 rgba(43,29,23,.45),0 20px 30px rgba(0,0,0,.30);
+  cursor:pointer;
+  z-index:12;
+}
+.action-button{
+  position:absolute;left:50%;bottom:34px;transform:translateX(-50%);
+  font-size:20px;padding:18px 30px;
+}
+.nav-button.secondary{background:linear-gradient(180deg,#d8f0ec,#4ba7a1);}
+.next-row{position:absolute;right:42px;bottom:34px;display:flex;gap:14px;z-index:12;}
+
+.section-title{
+  position:absolute;left:54px;top:420px;
+  background:#fff4d9;border:4px solid rgba(232,176,76,.82);
+  border-radius:18px;padding:14px 18px;
+  font-size:30px;font-weight:900;color:#2b1d17;z-index:10;
+}
+.panel8 .section-title{background:#d8f0ec;border-color:rgba(75,167,161,.82);}
+
+.grid{
+  position:absolute;left:52px;top:510px;
+  width:760px;display:grid;grid-template-columns:1fr 1fr;gap:20px;z-index:10;
+}
+.info-card{
+  position:relative;
+  background:
+    repeating-linear-gradient(to bottom,rgba(255,255,255,0) 0px,rgba(255,255,255,0) 31px,rgba(75,167,161,.18) 32px),
+    linear-gradient(180deg,#fff8f1,#f1d7b8);
+  border:4px solid rgba(43,29,23,.42);
+  border-radius:24px;padding:22px;color:#211612;
+  box-shadow:0 14px 28px rgba(0,0,0,.28);
+}
+.info-card::before{
+  content:"";position:absolute;width:88px;height:24px;
+  background:rgba(216,137,137,.72);
+  border-radius:4px;top:-13px;left:28px;transform:rotate(-5deg);
+}
+.info-card h3{margin:0 0 12px;font-size:24px;color:#2b1d17;}
+.info-card p{margin:10px 0;font-size:17px;line-height:1.55;font-weight:700;}
+.info-card ul{margin:12px 0 0 18px;padding:0;font-size:16px;line-height:1.5;}
+
+.teacher-lens{
+  position:absolute;right:42px;top:700px;width:390px;
+  background:#fff4d9;border:4px solid rgba(232,176,76,.82);
+  border-radius:24px;padding:24px;color:#211612;
+  box-shadow:0 16px 32px rgba(0,0,0,.34);z-index:10;
+}
+.panel8 .teacher-lens{top:720px;}
+.teacher-lens h3{margin:0 0 14px;font-size:28px;color:#2b1d17;}
+.teacher-lens p{margin:10px 0;font-size:19px;line-height:1.55;font-weight:800;}
+
+.bottom-box{
+  position:absolute;left:52px;bottom:120px;width:760px;
+  background:#2b1d17;color:#fff8f1;
+  border:4px solid rgba(232,176,76,.82);
+  border-radius:24px;padding:28px;
+  box-shadow:0 18px 36px rgba(0,0,0,.36);z-index:10;
+}
+.bottom-box h3{margin:0 0 14px;font-size:30px;color:#e8b04c;}
+.bottom-box p{margin:0;font-size:21px;line-height:1.6;font-weight:800;}
+
+@media(max-width:1080px){
+  body{padding:16px;}
+  .panel{min-height:auto;padding:120px 20px 240px;overflow:hidden;}
+  .cafe-sign,.title-strip,.step-badge,.notebook,.story-page,.question-card,.relationship-card,.theme-card,.across-card,.speech,.callout,.visual-panel,.corner-label,.feedback,.next-row,.intro-note,.visual,.section-title,.grid,.teacher-lens,.bottom-box,.action-button{
+    position:relative;inset:auto;left:auto;right:auto;top:auto;bottom:auto;transform:none;width:100%;margin:18px auto;
+  }
+  .step-badge{width:96px;}
+  .grid{grid-template-columns:1fr;}
+  .visual,.visual-panel{height:320px;}
+  .next-row{display:grid;}
+  .action-button{display:block;}
+}
+</style>
+</head>
+
+<body>
+<div class="app-shell">
+  <div class="top-nav">
+    <div class="nav-pill">Anatomy of 7.7A</div>
+    <div class="nav-pill" id="progressText">Panel 1 of 8</div>
+  </div>
+
+  <section id="panel1" class="panel panel-bg panel1 active">
+    <div class="cafe-sign">#WritersCafe208</div>
+    <div class="title-strip">7.7A — Theme</div>
+    <div class="speech">This experience is designed to help teachers FEEL the hidden thinking students must coordinate when inferring theme.</div>
+    <div class="notebook">
+      <div class="tape one"></div><div class="tape two"></div>
+      <div class="tek-box"><span class="label">TEKS:</span> Infer multiple themes within and across texts using text evidence.</div>
+      <div class="big-purpose"><span class="label">Big Purpose:</span> Students are learning how to move from events → meaning.</div>
+      <div class="choreo">
+        <h3>The Hidden Choreography</h3>
+        <div class="flow">NOTICE<br>↓<br>FILTER<br>↓<br>CONNECT<br>↓<br>COMPARE<br>↓<br>ABSTRACT<br>↓<br>JUSTIFY</div>
+        <p class="pause">These are the invisible thinking moves students are coordinating during theme analysis.</p>
+      </div>
+    </div>
+    <div class="visual-panel" aria-hidden="true"></div>
+    <button class="action-button" onclick="showPanel(2)">Experience this TEKS as a Student</button>
+  </section>
+
+  <section id="panel2" class="panel panel-bg panel2">
+    <div class="cafe-sign">#WritersCafe208</div><div class="step-badge">1</div><div class="title-strip">Step 1 — Read Like a Student</div>
+    <div class="story-page">
+      <div class="tape one"></div><div class="tape two"></div>
+      <div class="story-text">
+        At the beginning of the story, Elena refuses to help clean the neighborhood park because she says the mess <span class="highlight-mark">“isn’t her responsibility.”</span>
+        <br><br>
+        Later, she notices younger children trying to play among broken glass and trash. She quietly begins helping clean without anyone asking.
+        <br><br>
+        By the end of the story, Elena organizes a weekly cleanup group and encourages others to join.
+      </div>
+    </div>
+    <div class="callout">As a reader, your brain is already deciding what matters and what doesn’t.</div>
+    <div class="corner-label">Story Evidence Panel</div>
+    <div class="visual-panel" aria-hidden="true"></div>
+    <div class="next-row"><button class="nav-button secondary" onclick="showPanel(1)">Back</button><button class="nav-button" onclick="showPanel(3)">Continue to Step 2</button></div>
+  </section>
+
+  <section id="panel3" class="panel panel-bg panel3">
+    <div class="cafe-sign">#WritersCafe208</div><div class="step-badge">2</div><div class="title-strip">Step 2 — What Feels Most Important?</div>
+    <div class="question-card">
+      <div class="tape one"></div><div class="tape two"></div>
+      <div class="prompt-text">Which detail feels MOST important for understanding the deeper meaning of the story?</div>
+      <button class="choice" onclick="noticeChoice(this,'best')">Elena changes from avoiding responsibility to leading others.</button>
+      <button class="choice" onclick="noticeChoice(this,'partial')">Seeing the younger children affects Elena emotionally.</button>
+      <button class="choice" onclick="noticeChoice(this,'topic')">The story takes place in a park filled with trash.</button>
+      <button class="choice" onclick="noticeChoice(this,'surface')">The cleanup group meets every week.</button>
+    </div>
+    <div class="callout">As a reader, your brain is already deciding what matters and what doesn’t.</div>
+    <div class="visual-panel" aria-hidden="true"></div>
+    <div class="feedback" id="noticeFeedback"></div>
+    <div class="next-row"><button class="nav-button secondary" onclick="showPanel(2)">Back to Step 1</button><button class="nav-button" onclick="showPanel(4)">Continue to Step 3</button></div>
+  </section>
+
+  <section id="panel4" class="panel panel-bg panel4">
+    <div class="cafe-sign">#WritersCafe208</div><div class="step-badge">3</div><div class="title-strip">Step 3 — Relational Thinking</div>
+    <div class="relationship-card">
+      <div class="tape one"></div><div class="tape two"></div>
+      <div class="prompt-text">Now your brain has to <span class="highlight-mark">CONNECT</span> details together.<br><br>Which relationship matters MOST?</div>
+      <button class="choice" onclick="relationshipChoice(this,'best')">Elena’s experiences change how she thinks about responsibility.</button>
+      <button class="choice" onclick="relationshipChoice(this,'partial')">The younger children help Elena understand the importance of helping others.</button>
+      <button class="choice" onclick="relationshipChoice(this,'surface')">The setting stays mostly the same throughout the story.</button>
+      <button class="choice" onclick="relationshipChoice(this,'weak')">The story includes dialogue and action.</button>
+    </div>
+    <div class="callout">Theme comes from relationships across events — not isolated details.</div>
+    <div class="visual-panel" aria-hidden="true"></div>
+    <div class="feedback" id="relationshipFeedback"></div>
+    <div class="next-row"><button class="nav-button secondary" onclick="showPanel(3)">Back to Step 2</button><button class="nav-button" onclick="showPanel(5)">Continue to Step 4</button></div>
+  </section>
+
+  <section id="panel5" class="panel panel-bg panel5">
+    <div class="cafe-sign">#WritersCafe208</div><div class="step-badge">4</div><div class="title-strip">Step 4 — The Real Mental Stretch</div>
+    <div class="theme-card">
+      <div class="tape one"></div><div class="tape two"></div>
+      <div class="stretch-box">Now comes the hard part.<br><br>You must move from:<br><span class="highlight-mark">what happened</span><br><br>to:<br><span class="highlight-mark">what the story suggests about people.</span></div>
+      <div class="prompt-text">Which theme is BEST supported?</div>
+      <button class="choice" onclick="themeChoice(this,'topic')">Communities should keep parks clean.</button>
+      <button class="choice" onclick="themeChoice(this,'best')">People can become more responsible when they realize how their actions affect others.</button>
+      <button class="choice" onclick="themeChoice(this,'summary')">Elena learned to help clean the park and encouraged others to help too.</button>
+      <button class="choice" onclick="themeChoice(this,'unsupported')">Communities always improve when everyone volunteers together.</button>
+    </div>
+    <div class="callout">This is where students lift from plot into meaning.</div>
+    <div class="visual-panel" aria-hidden="true"></div>
+    <div class="feedback" id="themeFeedback"></div>
+    <div class="next-row"><button class="nav-button secondary" onclick="showPanel(4)">Back to Step 3</button><button class="nav-button" onclick="showPanel(6)">Continue to Step 5</button></div>
+  </section>
+
+  <section id="panel6" class="panel panel-bg panel6">
+    <div class="cafe-sign">#WritersCafe208</div><div class="step-badge">5</div><div class="title-strip">Step 5 — Across Texts</div>
+    <div class="across-card">
+      <div class="tape one"></div><div class="tape two"></div>
+      <div class="prompt-text">Now the thinking becomes even more demanding.<br><br>Students must compare meaning across <span class="highlight-mark">TWO texts.</span></div>
+      <div class="story-two">In another story, Malik laughs when his younger brother says he wants to join a race.<br><br>Later, Malik notices his brother practicing alone every day after school.<br><br>By the end, Malik cheers louder than anyone as his brother crosses the finish line.</div>
+      <div class="prompt-text">Which idea connects BOTH stories BEST?</div>
+      <button class="choice" onclick="acrossChoice(this,'partial')">Communities become stronger when people work together.</button>
+      <button class="choice" onclick="acrossChoice(this,'best')">People often change when they begin seeing others differently.</button>
+      <button class="choice" onclick="acrossChoice(this,'summary')">Both stories show characters helping others.</button>
+      <button class="choice" onclick="acrossChoice(this,'unsupported')">People should always support family and community no matter what.</button>
+    </div>
+    <div class="callout">Across-text thinking means comparing meanings, not just matching events.</div>
+    <div class="visual-panel" aria-hidden="true"></div>
+    <div class="feedback" id="acrossFeedback"></div>
+    <div class="next-row"><button class="nav-button secondary" onclick="showPanel(5)">Back to Step 4</button><button class="nav-button" onclick="showPanel(7)">Continue to Teacher Lens</button></div>
+  </section>
+
+  <section id="panel7" class="panel panel-bg panel7">
+    <div class="cafe-sign">#WritersCafe208</div><div class="title-strip">The Cognitive Choreography</div>
+    <div class="intro-note">Theme is NOT a single skill.<br><br>Students are coordinating multiple invisible thinking moves simultaneously while reading.</div>
+    <div class="visual"></div>
+    <div class="section-title">What Students Are Actually Coordinating</div>
+    <div class="grid">
+      <div class="info-card"><h3>1. Notice</h3><p>Students must recognize emotionally important moments, repeated patterns, and character changes.</p><ul><li>What keeps repeating?</li><li>What feels important?</li><li>What changed?</li></ul></div>
+      <div class="info-card"><h3>2. Filter</h3><p>Students must decide which details matter MOST instead of treating every detail equally.</p><ul><li>Central vs. minor details</li><li>Emotionally significant moments</li><li>Transformation clues</li></ul></div>
+      <div class="info-card"><h3>3. Connect</h3><p>Students must connect events together into meaningful relationships.</p><ul><li>Cause and effect</li><li>Character growth</li><li>Behavior patterns</li></ul></div>
+      <div class="info-card"><h3>4. Abstract</h3><p>Students must move from concrete plot events into ideas about people and life.</p><ul><li>Move beyond summary</li><li>Infer meaning</li><li>Generalize carefully</li></ul></div>
+      <div class="info-card"><h3>5. Compare Across Texts</h3><p>Students must identify shared thematic patterns between completely different stories.</p><ul><li>Compare meanings</li><li>Compare transformations</li><li>Compare human truths</li></ul></div>
+      <div class="info-card"><h3>6. Justify</h3><p>Students must support their thinking with strong evidence from BOTH texts.</p><ul><li>Evidence alignment</li><li>Reasoning quality</li><li>Theme justification</li></ul></div>
+    </div>
+    <div class="teacher-lens"><h3>Teacher Lens</h3><p>When students struggle with theme, they are not failing one skill.</p><p>They are experiencing breakdowns somewhere inside this choreography.</p><p>The challenge is helping students coordinate these invisible thinking moves long enough for meaning to emerge.</p></div>
+    <div class="bottom-box"><h3>The Big Realization</h3><p>Theme instruction is really the orchestration of layered cognition.<br><br>Students are simultaneously noticing, filtering, connecting, abstracting, comparing, and justifying — often while still trying to comprehend the story itself.</p></div>
+    <div class="next-row"><button class="nav-button secondary" onclick="showPanel(6)">Back to Across Texts</button><button class="nav-button" onclick="showPanel(8)">Continue to Reflection</button></div>
+  </section>
+
+  <section id="panel8" class="panel panel-bg panel8">
+    <div class="cafe-sign">#WritersCafe208</div><div class="title-strip">Why Students Still Struggle with Theme</div>
+    <div class="intro-note" style="background:#f7dede;border-color:rgba(216,137,137,.82);">Even after direct instruction, many students still struggle because theme requires layered cognition happening simultaneously.</div>
+    <div class="visual"></div>
+    <div class="section-title">Common Cognitive Breakdowns</div>
+    <div class="grid">
+      <div class="info-card"><h3>Topic vs. Theme Confusion</h3><p>Students often stop at the topic instead of moving into what the story suggests about people or life.</p></div>
+      <div class="info-card"><h3>Summary Trap</h3><p>Students retell events instead of abstracting meaning from those events.</p></div>
+      <div class="info-card"><h3>Weak Relational Thinking</h3><p>Students notice details, but struggle connecting those details into meaningful patterns.</p></div>
+      <div class="info-card"><h3>Cognitive Overload</h3><p>Students may still be working to comprehend the story itself while simultaneously trying to infer deeper meaning.</p></div>
+      <div class="info-card"><h3>Across-Text Breakdown</h3><p>Students may identify a theme in one text, but struggle transferring and comparing meaning across two texts.</p></div>
+      <div class="info-card"><h3>Unsupported Generalizations</h3><p>Students sometimes generate ideas that sound thematic, but are not strongly supported by the text evidence.</p></div>
+    </div>
+    <div class="teacher-lens"><h3>Teacher Lens</h3><p>Students are not “bad at theme.”</p><p>More often, they are breaking down somewhere inside the cognitive choreography required to construct meaning.</p><p>The goal is not simply giving answers faster — it is strengthening students’ ability to sustain layered thinking long enough for insight to emerge.</p></div>
+    <div class="bottom-box"><h3>The Deeper Reality</h3><p>Theme requires students to hold multiple ideas simultaneously: plot, character change, emotional significance, relationships, abstraction, and evidence.<br><br>That is an enormous cognitive demand — especially for developing readers.</p></div>
+    <div class="next-row"><button class="nav-button secondary" onclick="showPanel(7)">Back to Cognitive Choreography</button><button class="nav-button" onclick="showPanel(1)">Restart</button></div>
+  </section>
+</div>
+
+<script>
+function showPanel(panelNumber){
+  document.querySelectorAll(".panel").forEach(panel=>panel.classList.remove("active"));
+  document.getElementById("panel"+panelNumber).classList.add("active");
+  document.getElementById("progressText").textContent="Panel "+panelNumber+" of 8";
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function clearChoices(section){
+  section.querySelectorAll(".choice").forEach(choice=>choice.classList.remove("selected"));
+}
+
+function setFeedback(id, html){
+  const box=document.getElementById(id);
+  box.innerHTML=html;
+  box.classList.add("show");
+}
+
+function noticeChoice(el,type){
+  clearChoices(document.getElementById("panel3")); el.classList.add("selected");
+  if(type==="best") setFeedback("noticeFeedback",`<h3>Teacher Reflection</h3><p>Strong readers naturally gravitate toward transformation and emotional significance.<br><br><strong>“Wait… Elena completely changed by the end. That probably matters.”</strong></p>`);
+  if(type==="partial") setFeedback("noticeFeedback",`<h3>Teacher Reflection</h3><p>This detail IS meaningful.<br><br>The student is noticing emotional significance, but may not yet realize that transformation matters even MORE.</p>`);
+  if(type==="topic") setFeedback("noticeFeedback",`<h3>Teacher Reflection</h3><p>The student is locking onto the topic instead of the deeper meaning.<br><br><strong>This is why topic/theme confusion happens so often.</strong></p>`);
+  if(type==="surface") setFeedback("noticeFeedback",`<h3>Teacher Reflection</h3><p>This detail is true, but not central to the deeper meaning.<br><br>The student may be struggling to prioritize evidence.</p>`);
+}
+
+function relationshipChoice(el,type){
+  clearChoices(document.getElementById("panel4")); el.classList.add("selected");
+  if(type==="best") setFeedback("relationshipFeedback",`<h3>Teacher Reflection</h3><p>Theme comes from relationships across events — not isolated details.<br><br><strong>“Something changed in how Elena saw responsibility.”</strong></p>`);
+  if(type==="partial") setFeedback("relationshipFeedback",`<h3>Teacher Reflection</h3><p>This is close.<br><br>The student notices importance, but still stays too close to the concrete situation.</p>`);
+  if(type==="surface") setFeedback("relationshipFeedback",`<h3>Teacher Reflection</h3><p>The student is noticing structure instead of meaning relationships.</p>`);
+  if(type==="weak") setFeedback("relationshipFeedback",`<h3>Teacher Reflection</h3><p>The student is focused on literary features instead of thematic relationships.</p>`);
+}
+
+function themeChoice(el,type){
+  clearChoices(document.getElementById("panel5")); el.classList.add("selected");
+  if(type==="best") setFeedback("themeFeedback",`<h3>Teacher Reflection</h3><p>The student successfully moved from: <strong>story events</strong> to: <strong>meaning about people.</strong><br><br><strong>THIS is the real cognitive stretch of theme.</strong></p>`);
+  if(type==="topic") setFeedback("themeFeedback",`<h3>Teacher Reflection</h3><p>This answer sounds reasonable because it matches the topic.<br><br>But the student never moved into: <strong>what the story suggests about people.</strong></p>`);
+  if(type==="summary") setFeedback("themeFeedback",`<h3>Teacher Reflection</h3><p>The student stayed inside the plot.<br><br>They retold events instead of abstracting meaning.</p>`);
+  if(type==="unsupported") setFeedback("themeFeedback",`<h3>Teacher Reflection</h3><p>This sounds thoughtful… which is why students get pulled toward answers like this.<br><br>But it stretches beyond what the text strongly supports.</p>`);
+}
+
+function acrossChoice(el,type){
+  clearChoices(document.getElementById("panel6")); el.classList.add("selected");
+  if(type==="best") setFeedback("acrossFeedback",`<h3>Teacher Reflection</h3><p>Now the student is comparing thematic patterns across TWO stories.<br><br>They recognized that BOTH texts involve characters changing how they see other people.<br><br><strong>THIS is the “across texts” anatomy of 7.7A.</strong></p>`);
+  if(type==="partial") setFeedback("acrossFeedback",`<h3>Teacher Reflection</h3><p>This sounds thematic, but it is not the strongest connection between BOTH texts.</p>`);
+  if(type==="summary") setFeedback("acrossFeedback",`<h3>Teacher Reflection</h3><p>This identifies what happened in both stories, but not what both stories suggest about people.</p>`);
+  if(type==="unsupported") setFeedback("acrossFeedback",`<h3>Teacher Reflection</h3><p>This stretches beyond what BOTH texts strongly support.</p>`);
+}
+</script>
+</body>
+</html>
